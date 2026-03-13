@@ -12,8 +12,9 @@ export async function GET() {
       .filter((l) => l.labType === 'creatinine')
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
 
+    // Prefer KeGFR over traditional GFR for dashboard display
     const latestGfr = labs
-      .filter((l) => l.labType === 'gfr')
+      .filter((l) => l.labType === 'kegfr' || l.labType === 'gfr')
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
 
     const activeAlerts = alerts.filter((a) => a.status === 'active');
@@ -23,6 +24,7 @@ export async function GET() {
     return {
       ...patient,
       comorbidities: JSON.parse(patient.comorbidities),
+      extracorporeal: JSON.parse(patient.extracorporeal),
       latestCreatinine: latestCr?.value,
       latestGfr: latestGfr?.value,
       contextAwareAlertCount: contextAlerts.length,

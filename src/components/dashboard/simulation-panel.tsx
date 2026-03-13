@@ -1,6 +1,6 @@
 'use client';
 
-import { useSimulation, getScenarioHours } from '@/hooks/use-simulation';
+import { useSimulation, getScenarioHours, NOW_HOUR } from '@/hooks/use-simulation';
 import { Button } from '@/components/ui/button';
 import { useEffect, useRef, useCallback } from 'react';
 
@@ -42,9 +42,9 @@ export function SimulationPanel({ onStepComplete }: { onStepComplete?: () => voi
   return (
     <div className="flex items-center gap-4 px-4 py-2.5 bg-white border border-border rounded-lg">
       <div className="flex items-center gap-2">
-        <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-widest">Time</span>
+        <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">Current Time</span>
         <span className="text-lg font-semibold vitals text-foreground">
-          {currentHour}h
+          H{currentHour}
         </span>
       </div>
 
@@ -55,6 +55,7 @@ export function SimulationPanel({ onStepComplete }: { onStepComplete?: () => voi
         {hours.map((h, i) => {
           const isActive = i <= progress;
           const isCurrent = i === progress;
+          const isPredictive = h > NOW_HOUR;
           return (
             <div key={h} className="flex items-center flex-1">
               <div className="relative flex flex-col items-center flex-1">
@@ -62,15 +63,28 @@ export function SimulationPanel({ onStepComplete }: { onStepComplete?: () => voi
                   className={cn(
                     'h-1.5 w-full rounded-full transition-all',
                     isActive
-                      ? h >= 32 ? 'bg-clinical-danger' : h >= 24 ? 'bg-clinical-warn' : h >= 16 ? 'bg-clinical-info' : 'bg-clinical-safe'
-                      : 'bg-border'
+                      ? isPredictive
+                        ? 'bg-red-400'
+                        : h >= 16 ? 'bg-clinical-info' : 'bg-blue-500'
+                      : isPredictive
+                        ? 'bg-red-100'
+                        : 'bg-border'
                   )}
+                  style={isPredictive && !isActive ? {
+                    background: 'repeating-linear-gradient(135deg, transparent, transparent 2px, rgba(220,38,38,0.15) 2px, rgba(220,38,38,0.15) 4px)',
+                    backgroundColor: 'rgba(220,38,38,0.05)',
+                  } : undefined}
                 />
+                {h === NOW_HOUR && (
+                  <div className="absolute -top-4 bg-slate-800 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                    NOW
+                  </div>
+                )}
                 <span className={cn(
                   'text-[10px] mt-1 vitals',
                   isCurrent ? 'text-foreground font-semibold' : 'text-muted-foreground'
                 )}>
-                  {h}h
+                  H{h}
                 </span>
               </div>
             </div>

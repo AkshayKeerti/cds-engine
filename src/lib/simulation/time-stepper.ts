@@ -59,7 +59,8 @@ export async function advanceSimulation(targetHour: number) {
         (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
       )[0]?.value ?? patient.baselineCreatinine;
 
-      const gfrLabs = allLabs.filter((l) => l.labType === 'gfr');
+      // Prefer KeGFR over traditional GFR for risk computation
+      const gfrLabs = allLabs.filter((l) => l.labType === 'kegfr' || l.labType === 'gfr');
       const latestGfr = gfrLabs.sort(
         (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
       )[0]?.value;

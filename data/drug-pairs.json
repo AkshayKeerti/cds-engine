@@ -6,9 +6,9 @@
     "drugCodeB": "GENT",
     "clearanceRoute": "renal",
     "toxicityMultiplier": 1.8,
-    "mechanism": "Both drugs are cleared renally and are directly nephrotoxic. Combined use causes synergistic tubular damage, accelerating acute kidney injury. As renal function declines, both drugs accumulate — creating a positive feedback loop of worsening toxicity.",
-    "riskDescription": "Estimated plasma concentrations exceed therapeutic range. With current GFR decline, Vancomycin trough projected to reach toxic levels (>20 mcg/mL) within 12 hours. Gentamicin accumulation compounds nephrotoxic injury.",
-    "recommendation": "Consider switching Gentamicin to a less nephrotoxic alternative (e.g., Ceftriaxone if susceptibilities allow). If both must continue, extend dosing intervals and obtain therapeutic drug monitoring (TDM) for Vancomycin trough levels. Target Vancomycin AUC/MIC ratio with pharmacy consultation.",
+    "mechanism": "Vancomycin and Gentamicin are both directly nephrotoxic and cleared renally, creating a synergistic risk for tubular damage. Note: Current Serum Creatinine may be deceptively stable due to dilutional masking from aggressive fluid resuscitation. However, dropping KeGFR and oliguria indicate the clearance pathway is actively failing.",
+    "riskDescription": "Clearance pathway failure detected during the creatinine-blind period. If current DDI therapy continues, Bayesian forecasting predicts the Vancomycin AUC/MIC ratio will exceed toxic thresholds (>600 mg·h/L) within 14 hours. Gentamicin accumulation will rapidly compound acute kidney injury.",
+    "recommendation": "Consider discontinuing Aminoglycoside if broad-spectrum beta-lactam monotherapy is sufficient. Utilize Bayesian KeGFR forecasting to optimize Extended-Interval Dosing for remaining therapies.",
     "alternativeDrug": "Ceftriaxone",
     "monitoringParams": ["creatinine", "bun", "gfr", "potassium"]
   },

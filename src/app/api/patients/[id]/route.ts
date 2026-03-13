@@ -18,6 +18,7 @@ export async function GET(
   return NextResponse.json({
     ...patient,
     comorbidities: JSON.parse(patient.comorbidities),
+    extracorporeal: JSON.parse(patient.extracorporeal),
     medications,
     labs: [...labs].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()),
     alerts: alerts.map((a) => ({

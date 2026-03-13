@@ -1,6 +1,6 @@
 // Shared TypeScript types for the CDS engine
 
-export type LabType = 'creatinine' | 'bun' | 'gfr' | 'potassium' | 'ast' | 'alt';
+export type LabType = 'creatinine' | 'bun' | 'gfr' | 'kegfr' | 'urine_output' | 'potassium' | 'ast' | 'alt';
 export type AlertSeverity = 'critical' | 'warning' | 'informational' | 'silent';
 export type AlertType = 'context_aware' | 'static';
 export type AlertStatus = 'active' | 'dismissed' | 'confirmed';
@@ -8,6 +8,11 @@ export type MedicationStatus = 'active' | 'discontinued' | 'held';
 export type PatientStatus = 'admitted' | 'discharged' | 'critical';
 export type ClearanceRoute = 'renal' | 'hepatic' | 'both';
 export type TrendDirection = 'rising' | 'stable' | 'falling';
+
+export interface ExtracorporealStatus {
+  crrt: 'active' | 'inactive';
+  ecmo: 'active' | 'inactive';
+}
 
 export interface Patient {
   id: string;
@@ -20,6 +25,8 @@ export interface Patient {
   baselineGfr: number;
   unit: string;
   status: PatientStatus;
+  fluidBalance: number;
+  extracorporeal: ExtracorporealStatus;
 }
 
 export interface Medication {
@@ -116,6 +123,7 @@ export interface ScenarioStep {
   expectedScore?: number;
   expectedSeverity?: AlertSeverity;
   narrative?: string;
+  predicted?: boolean;
 }
 
 export interface Scenario {

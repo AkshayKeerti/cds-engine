@@ -31,7 +31,8 @@ export async function GET(request: Request) {
     (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
   )[0]?.value ?? patient.baselineCreatinine;
 
-  const gfrLabs = labs.filter((l) => l.labType === 'gfr');
+  // Prefer KeGFR over traditional GFR
+  const gfrLabs = labs.filter((l) => l.labType === 'kegfr' || l.labType === 'gfr');
   const latestGfr = gfrLabs.sort(
     (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
   )[0]?.value;

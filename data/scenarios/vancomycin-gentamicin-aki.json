@@ -11,71 +11,116 @@
         { "labType": "creatinine", "value": 1.0, "unit": "mg/dL" },
         { "labType": "bun", "value": 18, "unit": "mg/dL" },
         { "labType": "gfr", "value": 95, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 95, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 1.2, "unit": "mL/kg/hr" },
         { "labType": "potassium", "value": 4.2, "unit": "mEq/L" }
       ],
       "expectedScore": 0.1,
       "expectedSeverity": "silent",
-      "narrative": "Admission. Labs normal. Static CDS fires 5 alerts for Vancomycin-Gentamicin interaction. Context-aware system: silent — organ function supports clearance of both drugs."
+      "narrative": "Admission. Labs normal. Static CDS fires 5 alerts for Vancomycin-Gentamicin interaction. Context-aware system: silent — organ function supports clearance of both drugs.",
+      "predicted": false
     },
     {
       "hour": 8,
       "labs": [
-        { "labType": "creatinine", "value": 1.1, "unit": "mg/dL" },
+        { "labType": "creatinine", "value": 1.0, "unit": "mg/dL" },
         { "labType": "bun", "value": 20, "unit": "mg/dL" },
         { "labType": "gfr", "value": 88, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 78, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.9, "unit": "mL/kg/hr" },
         { "labType": "potassium", "value": 4.3, "unit": "mEq/L" }
       ],
       "expectedScore": 0.12,
       "expectedSeverity": "silent",
-      "narrative": "8 hours post-admission. Minimal change in renal markers. Static system fires again on med reconciliation. Context-aware: still silent."
+      "narrative": "8 hours post-admission. Creatinine flat but KeGFR already dropping — early signal. Urine output beginning to decline. Static system fires again. Context-aware: still silent.",
+      "predicted": false
+    },
+    {
+      "hour": 12,
+      "labs": [
+        { "labType": "creatinine", "value": 1.05, "unit": "mg/dL" },
+        { "labType": "bun", "value": 22, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 80, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 68, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.7, "unit": "mL/kg/hr" },
+        { "labType": "potassium", "value": 4.4, "unit": "mEq/L" }
+      ],
+      "expectedScore": 0.15,
+      "expectedSeverity": "silent",
+      "narrative": "Creatinine barely moved but KeGFR falling rapidly. Urine output declining — kidneys are struggling before creatinine reveals it.",
+      "predicted": false
     },
     {
       "hour": 16,
       "labs": [
-        { "labType": "creatinine", "value": 1.3, "unit": "mg/dL" },
+        { "labType": "creatinine", "value": 1.1, "unit": "mg/dL" },
         { "labType": "bun", "value": 25, "unit": "mg/dL" },
         { "labType": "gfr", "value": 74, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 52, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.4, "unit": "mL/kg/hr" },
         { "labType": "potassium", "value": 4.5, "unit": "mEq/L" }
       ],
       "expectedScore": 0.25,
       "expectedSeverity": "informational",
-      "narrative": "Creatinine creeping up. GFR declining. Context-aware system notes informational trend — 'Renal function trending down, monitoring recommended.' Not an interruption."
+      "narrative": "KeGFR plummeting. Urine output below oliguria threshold (0.5). Creatinine deceptively stable due to dilutional masking from +6.5L fluid resuscitation.",
+      "predicted": false
+    },
+    {
+      "hour": 18,
+      "labs": [
+        { "labType": "creatinine", "value": 1.1, "unit": "mg/dL" },
+        { "labType": "bun", "value": 27, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 70, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 45, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.3, "unit": "mL/kg/hr" },
+        { "labType": "potassium", "value": 4.6, "unit": "mEq/L" }
+      ],
+      "expectedScore": 0.35,
+      "expectedSeverity": "warning",
+      "narrative": "NOW. Creatinine 1.1 looks safe but is deceptively masked by +6.5L fluid. KeGFR at 45 reveals true renal failure. Urine output critically low at 0.3. Context-aware system fires predictive alert.",
+      "predicted": false
     },
     {
       "hour": 24,
       "labs": [
-        { "labType": "creatinine", "value": 1.7, "unit": "mg/dL" },
+        { "labType": "creatinine", "value": 1.8, "unit": "mg/dL" },
         { "labType": "bun", "value": 34, "unit": "mg/dL" },
-        { "labType": "gfr", "value": 62, "unit": "mL/min" },
+        { "labType": "gfr", "value": 55, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 32, "unit": "mL/min" },
         { "labType": "potassium", "value": 4.8, "unit": "mEq/L" }
       ],
       "expectedScore": 0.48,
       "expectedSeverity": "warning",
-      "narrative": "Significant renal decline. Creatinine 70% above baseline. Context-aware system elevates to WARNING — displayed as a non-interruptive card in the patient chart. Clinician can review at next rounding."
+      "narrative": "Predicted: Creatinine begins rising as dilution effect wanes. KeGFR continues plummeting.",
+      "predicted": true
     },
     {
       "hour": 32,
       "labs": [
-        { "labType": "creatinine", "value": 2.4, "unit": "mg/dL" },
+        { "labType": "creatinine", "value": 3.2, "unit": "mg/dL" },
         { "labType": "bun", "value": 48, "unit": "mg/dL" },
-        { "labType": "gfr", "value": 38, "unit": "mL/min" },
+        { "labType": "gfr", "value": 32, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 15, "unit": "mL/min" },
         { "labType": "potassium", "value": 5.3, "unit": "mEq/L" }
       ],
       "expectedScore": 0.78,
       "expectedSeverity": "critical",
-      "narrative": "CRITICAL. Creatinine 2.4× baseline. GFR dropped 60%. Both drugs accumulating beyond therapeutic range. Context-aware system fires CRITICAL alert with full intervention card: mechanism, projected trajectory, and specific recommendation to switch Gentamicin to Ceftriaxone."
+      "narrative": "Predicted: Projected toxic accumulation peak. Creatinine 3.2x baseline. GFR dropped 66%. Vancomycin AUC/MIC exceeds toxic threshold. Both drugs accumulating beyond therapeutic range.",
+      "predicted": true
     },
     {
       "hour": 40,
       "labs": [
-        { "labType": "creatinine", "value": 3.1, "unit": "mg/dL" },
+        { "labType": "creatinine", "value": 3.8, "unit": "mg/dL" },
         { "labType": "bun", "value": 62, "unit": "mg/dL" },
-        { "labType": "gfr", "value": 28, "unit": "mL/min" },
+        { "labType": "gfr", "value": 22, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 10, "unit": "mL/min" },
         { "labType": "potassium", "value": 5.8, "unit": "mEq/L" }
       ],
       "expectedScore": 0.92,
       "expectedSeverity": "critical",
-      "narrative": "Without intervention: severe AKI. GFR <30 indicates Stage 3 AKI. Hyperkalemia risk (K+ 5.8). This timeline shows what happens when static alerts are overridden and context-aware alerts are not available."
+      "narrative": "Predicted: Severe AKI without intervention. Near-complete renal failure. This is the preventable future the system warns about at H18.",
+      "predicted": true
     }
   ]
 }

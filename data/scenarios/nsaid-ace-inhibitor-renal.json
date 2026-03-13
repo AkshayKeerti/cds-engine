@@ -10,44 +10,95 @@
       "labs": [
         { "labType": "creatinine", "value": 1.1, "unit": "mg/dL" },
         { "labType": "gfr", "value": 82, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 82, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 1.1, "unit": "mL/kg/hr" },
         { "labType": "potassium", "value": 4.4, "unit": "mEq/L" }
       ],
       "expectedScore": 0.12,
       "expectedSeverity": "silent",
-      "narrative": "Post-op day 0. Ketorolac started for pain. Lisinopril continued from home meds. Static system flags. Context-aware: silent, renal function adequate."
+      "narrative": "Post-op day 0. Ketorolac started for pain. Lisinopril continued from home meds. Static system flags. Context-aware: silent, renal function adequate.",
+      "predicted": false
+    },
+    {
+      "hour": 8,
+      "labs": [
+        { "labType": "creatinine", "value": 1.15, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 78, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 72, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.9, "unit": "mL/kg/hr" },
+        { "labType": "potassium", "value": 4.5, "unit": "mEq/L" }
+      ],
+      "expectedScore": 0.15,
+      "expectedSeverity": "silent",
+      "narrative": "Early hemodynamic insult beginning. KeGFR dropping faster than traditional GFR.",
+      "predicted": false
     },
     {
       "hour": 12,
       "labs": [
         { "labType": "creatinine", "value": 1.3, "unit": "mg/dL" },
         { "labType": "gfr", "value": 72, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 60, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.7, "unit": "mL/kg/hr" },
         { "labType": "potassium", "value": 4.7, "unit": "mEq/L" }
       ],
       "expectedScore": 0.28,
       "expectedSeverity": "informational",
-      "narrative": "Early renal impact. Creatinine trending up with potassium. Informational note."
+      "narrative": "Creatinine trending up with potassium. KeGFR reveals accelerating decline. Informational note.",
+      "predicted": false
+    },
+    {
+      "hour": 18,
+      "labs": [
+        { "labType": "creatinine", "value": 1.5, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 62, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 48, "unit": "mL/min" },
+        { "labType": "urine_output", "value": 0.5, "unit": "mL/kg/hr" },
+        { "labType": "potassium", "value": 4.9, "unit": "mEq/L" }
+      ],
+      "expectedScore": 0.42,
+      "expectedSeverity": "warning",
+      "narrative": "NOW. Dual hemodynamic insult progressing. KeGFR shows true perfusion failure. Urine output at oliguria threshold. WARNING.",
+      "predicted": false
     },
     {
       "hour": 24,
       "labs": [
         { "labType": "creatinine", "value": 1.8, "unit": "mg/dL" },
         { "labType": "gfr", "value": 52, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 35, "unit": "mL/min" },
         { "labType": "potassium", "value": 5.1, "unit": "mEq/L" }
       ],
       "expectedScore": 0.55,
       "expectedSeverity": "warning",
-      "narrative": "GFR dropped significantly. Potassium rising (both drugs impair K+ excretion). WARNING alert."
+      "narrative": "Predicted: GFR dropped significantly. Potassium rising (both drugs impair K+ excretion). WARNING alert.",
+      "predicted": true
     },
     {
-      "hour": 36,
+      "hour": 32,
       "labs": [
-        { "labType": "creatinine", "value": 2.5, "unit": "mg/dL" },
-        { "labType": "gfr", "value": 35, "unit": "mL/min" },
-        { "labType": "potassium", "value": 5.6, "unit": "mEq/L" }
+        { "labType": "creatinine", "value": 2.3, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 38, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 20, "unit": "mL/min" },
+        { "labType": "potassium", "value": 5.5, "unit": "mEq/L" }
       ],
-      "expectedScore": 0.75,
+      "expectedScore": 0.72,
       "expectedSeverity": "critical",
-      "narrative": "CRITICAL. Pre-renal AKI from dual hemodynamic insult. Hyperkalemia risk. Discontinue Ketorolac immediately, switch to Acetaminophen."
+      "narrative": "Predicted: CRITICAL. Pre-renal AKI from dual hemodynamic insult. Hyperkalemia risk.",
+      "predicted": true
+    },
+    {
+      "hour": 40,
+      "labs": [
+        { "labType": "creatinine", "value": 2.8, "unit": "mg/dL" },
+        { "labType": "gfr", "value": 30, "unit": "mL/min" },
+        { "labType": "kegfr", "value": 14, "unit": "mL/min" },
+        { "labType": "potassium", "value": 5.8, "unit": "mEq/L" }
+      ],
+      "expectedScore": 0.82,
+      "expectedSeverity": "critical",
+      "narrative": "Predicted: Severe pre-renal failure. Discontinue Ketorolac immediately.",
+      "predicted": true
     }
   ]
 }

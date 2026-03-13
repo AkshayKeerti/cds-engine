@@ -7,7 +7,7 @@ import { LabTrendChart } from '@/components/patient/lab-trend-chart';
 import { RiskGauge } from '@/components/patient/risk-gauge';
 import { InterventionCard } from '@/components/patient/intervention-card';
 import { SimulationPanel } from '@/components/dashboard/simulation-panel';
-import { useSimulation } from '@/hooks/use-simulation';
+import { useSimulation, NOW_HOUR } from '@/hooks/use-simulation';
 import Link from 'next/link';
 
 interface PatientData {
@@ -21,6 +21,8 @@ interface PatientData {
   comorbidities: string[];
   baselineCreatinine: number;
   baselineGfr: number;
+  fluidBalance: number;
+  extracorporeal: { crrt: string; ecmo: string };
   medications: Array<{ id: string; drugName: string; drugCode: string; dose: string; route: string; frequency: string; status: string }>;
   labs: Array<{ labType: string; value: number; unit: string; timestamp: string }>;
   alerts: Array<{
@@ -123,8 +125,8 @@ export default function PatientDetailPage({ params }: { params: Promise<{ id: st
         unit={patient.unit}
         status={patient.status}
         comorbidities={patient.comorbidities}
-        baselineCreatinine={patient.baselineCreatinine}
-        baselineGfr={patient.baselineGfr}
+        fluidBalance={patient.fluidBalance ?? 0}
+        extracorporeal={patient.extracorporeal ?? { crrt: 'inactive', ecmo: 'inactive' }}
       />
 
       {/* Static alert noise banner */}
@@ -140,7 +142,7 @@ export default function PatientDetailPage({ params }: { params: Promise<{ id: st
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Left: Charts & Risk */}
         <div className="lg:col-span-2 space-y-5">
-          <LabTrendChart labs={patient.labs} baselineCreatinine={patient.baselineCreatinine} />
+          <LabTrendChart labs={patient.labs} baselineCreatinine={patient.baselineCreatinine} currentHour={currentHour} fluidBalance={patient.fluidBalance} />
 
           {riskData?.interactions && riskData.interactions.length > 0 && (
             <div>

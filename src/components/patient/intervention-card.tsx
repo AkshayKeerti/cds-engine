@@ -92,19 +92,22 @@ export function InterventionCard({ alertId, severity, drugPair, riskScore, why, 
             <Button
               size="sm"
               onClick={() => handleAction('confirm')}
-              className="flex-1 h-8 text-xs bg-clinical-safe hover:bg-clinical-safe/90 text-white"
+              className="flex-[2] h-9 text-xs bg-clinical-safe hover:bg-clinical-safe/90 text-white"
             >
-              Confirm &amp; Act
+              Batch Order &amp; Send via Smart Pump API
             </Button>
             <Button
               size="sm"
               variant="outline"
               onClick={() => handleAction('dismiss')}
-              className="flex-1 h-8 text-xs"
+              className="flex-1 h-9 text-xs"
             >
               Dismiss
             </Button>
           </div>
+          <p className="text-[10px] text-muted-foreground/70 text-center italic mt-2">
+            System interoperability verified. Order batched for 14:00 pharmacy IV delivery to prevent therapy interruption.
+          </p>
         </div>
       </div>
     </div>

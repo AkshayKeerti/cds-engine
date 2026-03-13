@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { AlertTriangle } from 'lucide-react';
 
 interface Props {
   name: string;
@@ -10,11 +11,13 @@ interface Props {
   unit: string;
   status: string;
   comorbidities: string[];
-  baselineCreatinine: number;
-  baselineGfr: number;
+  fluidBalance: number;
+  extracorporeal: { crrt: string; ecmo: string };
 }
 
-export function PatientHeader({ name, age, sex, weight, unit, status, comorbidities, baselineCreatinine, baselineGfr }: Props) {
+export function PatientHeader({ name, age, sex, weight, unit, status, comorbidities, fluidBalance, extracorporeal }: Props) {
+  const fluidWarning = fluidBalance > 3.0;
+
   return (
     <div className="bg-white border border-border rounded-lg px-5 py-4">
       <div className="flex items-start justify-between">
@@ -37,22 +40,42 @@ export function PatientHeader({ name, age, sex, weight, unit, status, comorbidit
             <span className="text-border">|</span>
             <span>{unit}</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-2">
+          <div className="flex items-center gap-1.5 mt-2 flex-wrap">
             {comorbidities.map((c) => (
               <span key={c} className="text-[11px] text-muted-foreground bg-muted px-2 py-0.5 rounded border border-border">
                 {c}
               </span>
             ))}
+            <span className={cn(
+              'text-[11px] font-semibold px-2 py-0.5 rounded border',
+              extracorporeal.crrt === 'active'
+                ? 'text-purple-700 bg-purple-50 border-purple-300'
+                : 'text-indigo-600 bg-indigo-50 border-indigo-200'
+            )}>
+              CRRT: {extracorporeal.crrt === 'active' ? 'Active' : 'Inactive'}
+            </span>
+            <span className={cn(
+              'text-[11px] font-semibold px-2 py-0.5 rounded border',
+              extracorporeal.ecmo === 'active'
+                ? 'text-purple-700 bg-purple-50 border-purple-300'
+                : 'text-indigo-600 bg-indigo-50 border-indigo-200'
+            )}>
+              ECMO: {extracorporeal.ecmo === 'active' ? 'Active' : 'Inactive'}
+            </span>
           </div>
         </div>
-        <div className="flex items-center gap-6 text-right">
+        <div className="flex items-center gap-2 text-right">
+          {fluidWarning && (
+            <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />
+          )}
           <div>
-            <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Baseline Cr</div>
-            <div className="text-base font-semibold vitals">{baselineCreatinine} <span className="text-xs font-normal text-muted-foreground">mg/dL</span></div>
-          </div>
-          <div>
-            <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Baseline GFR</div>
-            <div className="text-base font-semibold vitals">{baselineGfr} <span className="text-xs font-normal text-muted-foreground">mL/min</span></div>
+            <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Net Fluid Balance</div>
+            <div className={cn(
+              'text-lg font-bold vitals',
+              fluidWarning ? 'text-amber-600' : 'text-foreground'
+            )}>
+              {fluidBalance > 0 ? '+' : ''}{fluidBalance.toFixed(1)}<span className="text-xs font-normal text-muted-foreground ml-0.5">L</span>
+            </div>
           </div>
         </div>
       </div>

@@ -15,7 +15,8 @@ interface SimulationStore {
   reset: () => Promise<void>;
 }
 
-const SCENARIO_HOURS = [0, 8, 16, 24, 32, 40];
+const SCENARIO_HOURS = [0, 8, 12, 16, 18, 24, 32, 40];
+export const NOW_HOUR = 18;
 
 export const useSimulation = create<SimulationStore>((set, get) => ({
   currentHour: 0,
